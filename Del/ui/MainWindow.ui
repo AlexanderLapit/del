@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1000</width><height>720</height></rect>
+  </property>
+  <property name="windowTitle"><string>Умный дом</string></property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+
+      <widget class="QWidget" name="pageSensors">
+       <attribute name="title"><string>Датчики</string></attribute>
+       <layout class="QVBoxLayout" name="sensorsLayout">
+        <item>
+         <layout class="QHBoxLayout" name="sensorsSearchLayout">
+          <item>
+           <widget class="QLabel" name="labelSensorSearch">
+            <property name="text"><string>Поиск:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="lineEditSensorSearch">
+            <property name="placeholderText"><string>Название / комната</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableSensors"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="sensorsButtonsLayout">
+          <item>
+           <widget class="QPushButton" name="btnSensorAdd">
+            <property name="text"><string>Добавить</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnSensorDelete">
+            <property name="text"><string>Удалить</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="pageReadings">
+       <attribute name="title"><string>Показания</string></attribute>
+       <layout class="QVBoxLayout" name="readingsLayout">
+        <item>
+         <layout class="QHBoxLayout" name="readingsFilterLayout">
+          <item>
+           <widget class="QLabel" name="labelReadingSensor">
+            <property name="text"><string>Датчик:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboReadingSensor"/>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableReadings"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="readingsButtonsLayout">
+          <item>
+           <widget class="QPushButton" name="btnReadingAdd">
+            <property name="text"><string>Добавить</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnReadingDelete">
+            <property name="text"><string>Удалить</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="pageEvents">
+       <attribute name="title"><string>События</string></attribute>
+       <layout class="QVBoxLayout" name="eventsLayout">
+        <item>
+         <layout class="QHBoxLayout" name="eventsFilterLayout">
+          <item>
+           <widget class="QLabel" name="labelEventSensor">
+            <property name="text"><string>Датчик:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboEventSensor"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelEventType">
+            <property name="text"><string>Тип:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboEventFilter"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelEventFrom">
+            <property name="text"><string>С даты:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="dateEventFrom"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelEventTo">
+            <property name="text"><string>По дату:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateEdit" name="dateEventTo"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEventReset">
+            <property name="text"><string>Сброс</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableEvents"/>
+        </item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="pageReports">
+       <attribute name="title"><string>Отчёты</string></attribute>
+       <layout class="QVBoxLayout" name="reportsLayout">
+        <item>
+         <layout class="QHBoxLayout" name="reportsButtonsLayout">
+          <item>
+           <widget class="QLabel" name="labelReportSensor">
+            <property name="text"><string>Датчик:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboReportSensor"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnReportDynamics">
+            <property name="text"><string>Динамика</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnReportEvents">
+            <property name="text"><string>События по типам</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTextEdit" name="textReport">
+          <property name="readOnly"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menuFile">
+    <property name="title"><string>Файл</string></property>
+    <addaction name="actionExportReadings"/>
+    <addaction name="actionExportEvents"/>
+    <addaction name="separator"/>
+    <addaction name="actionRestore"/>
+   </widget>
+   <addaction name="menuFile"/>
+  </widget>
+
+  <action name="actionExportReadings">
+   <property name="text"><string>Экспорт показаний в CSV</string></property>
+  </action>
+  <action name="actionExportEvents">
+   <property name="text"><string>Экспорт событий в CSV</string></property>
+  </action>
+  <action name="actionRestore">
+   <property name="text"><string>Восстановить из бэкапа</string></property>
+  </action>
+ </widget>
+</ui>

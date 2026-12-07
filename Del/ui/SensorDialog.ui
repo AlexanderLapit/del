@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SensorDialog</class>
+ <widget class="QDialog" name="SensorDialog">
+  <property name="windowTitle"><string>Датчик</string></property>
+  <layout class="QFormLayout" name="formLayout">
+   <item row="0" column="0">
+    <widget class="QLabel" name="labelName">
+     <property name="text"><string>Название</string></property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QLineEdit" name="lineEditName"/>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="labelType">
+     <property name="text"><string>Тип</string></property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QComboBox" name="comboType"/>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="labelRoom">
+     <property name="text"><string>Комната</string></property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QLineEdit" name="lineEditRoom"/>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="labelMin">
+     <property name="text"><string>Минимум</string></property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QDoubleSpinBox" name="spinMin"/>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="labelMax">
+     <property name="text"><string>Максимум</string></property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QDoubleSpinBox" name="spinMax"/>
+   </item>
+   <item row="5" column="0" colspan="2">
+    <layout class="QHBoxLayout" name="buttonsLayout">
+     <item>
+      <widget class="QPushButton" name="btnSave">
+       <property name="text"><string>Сохранить</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnCancel">
+       <property name="text"><string>Отмена</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+</ui>
